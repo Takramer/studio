@@ -1,0 +1,10 @@
+{
+  "name": "studio",
+  "version": "1.0.0",
+  "description": "Run a new project from a one-paragraph idea to a verified preview with a team of specialist agents: research, creative direction, brand, product and UX, frontend, backend and security, with fresh-eyes QA and a shared design vocabulary.",
+  "author": { "name": "Thomas Kramer", "url": "https://github.com/Takramer" },
+  "homepage": "https://github.com/Takramer/studio",
+  "repository": "https://github.com/Takramer/studio",
+  "license": "MIT",
+  "keywords": ["agents", "design", "brand", "product design", "frontend", "backend", "security", "qa", "design vocabulary", "multi-agent"]
+}

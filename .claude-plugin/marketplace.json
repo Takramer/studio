@@ -1,0 +1,13 @@
+{
+  "name": "studio",
+  "owner": { "name": "Thomas Kramer", "url": "https://github.com/Takramer" },
+  "plugins": [
+    {
+      "name": "studio",
+      "source": "./",
+      "description": "A team of agents that takes a new project from idea to verified preview.",
+      "version": "1.0.0",
+      "license": "MIT"
+    }
+  ]
+}
