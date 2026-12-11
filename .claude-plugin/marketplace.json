@@ -1,6 +1,10 @@
 {
   "name": "studio",
-  "owner": { "name": "Thomas Kramer", "url": "https://github.com/Takramer" },
+  "description": "studio: a team of Claude Code agents that takes a new project from idea to verified preview.",
+  "owner": {
+    "name": "Thomas Kramer",
+    "url": "https://github.com/Takramer"
+  },
   "plugins": [
     {
       "name": "studio",
