@@ -62,7 +62,7 @@ Agents in one phase with no arrows between them start in the same message, so th
 - `studio-backend` (build pass, app only) builds what `api.md` promises. Owns `supabase/`, `api/` or `functions/`. If both edit the same files, run them one after the other, not together.
 
 **Phase 5 — Verify** (parallel, after phase 4)
-- `ui-qa` on every page at 390, 768, 1440.
+- `ui-qa` on every page at 390, 768, 1440: geometry, contrast, keyboard and layout shift.
 - `studio-creative-director` (taste review): screenshots against `direction.md`. Does it look designed, not generated?
 - `code-reviewer` on the diff.
 - Interface review on the same diff, if an interface-review skill is installed: a general-purpose agent reads and follows its SKILL.md. Catches accessibility, layout and UI regressions the diff introduced.
@@ -117,7 +117,9 @@ Answer a question the research, their notes or the web could answer. Find a misa
 
 Every UI change passes this before anyone says done:
 
-1. **Measure.** `node ~/.claude/skills/deep-redesign/scripts/align.mjs <url|dist> <pages> --shots=/tmp/ui-qa`, then `widths.mjs` with the same target. Fix every finding or justify it in one line.
-2. **Look.** Read the screenshots at 390, 768 and 1440, then zoom to 3x on everything the change touched, hover, focus and open states included. Scripts cannot judge rhythm or taste.
+0. **Name the check first.** Before each fix, write which check, which screen and which width will prove it.
+1. **Measure.** `node ~/.claude/skills/deep-redesign/scripts/align.mjs <url|dist> <pages> --shots=/tmp/ui-qa`, then with the same target `widths.mjs`, `contrast.mjs` (APCA level and WCAG 2.2 AA for every pair, light and dark, every state), `keyboard.mjs` (lost, trapped, skipped or hidden focus) and `layout-shift.mjs` (slow 4G, then clicks and typing). Fix every finding or justify it in one line. Contrast rules and sources: `deep-redesign/references/contrast.md`.
+2. **Look.** Read the screenshots at 390, 768 and 1440 with touch on at 390 and 768, then zoom to 3x on everything the change touched, hover, focus and open states included. Tab through every flow by hand. Scripts cannot judge rhythm or taste.
 3. **Fresh eyes.** Run `ui-qa` with the target, the pages and the request in the owner's words. Fix and rerun until PASS, three rounds at most.
-4. **Show.** Before and after screenshots go with the report.
+4. **Show.** A before and after screenshot for every fix goes with the report.
+5. **Simpler?** After each round of fixes, remove what does not earn its place, and say what went. The full craft pass (slop, rebuilding on a scale, small interactions): `deep-redesign/references/craft-pass.md`.

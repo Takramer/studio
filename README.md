@@ -36,7 +36,7 @@ flowchart TD
 2. **Direction.** The creative director renders two or three routes as boards: type specimen, palette, a real hero with real copy, two components, a motion note. You pick one, or say "run to done" and it takes its own recommendation.
 3. **System.** Brand builds the mark, the kit and `tokens.json`. Product writes every screen, every state and the real copy, with grey-box wireframes. Backend writes the API contract and migrations; security writes the threat model before any of it is built.
 4. **Build.** Frontend builds from the tokens, wireframes and contract (mocked until the backend lands). Backend builds what the contract promises.
-5. **Verify.** Fresh agents that never saw the builder's notes: `ui-qa` at 390, 768 and 1440, a taste review against the chosen route, code review, security review, and a brand check. Findings go to their owners; three rounds at most.
+5. **Verify.** Fresh agents that never saw the builder's notes: `ui-qa` at 390, 768 and 1440 (geometry, contrast by APCA and WCAG 2.2 AA, keyboard only and layout shift), a taste review against the chosen route, code review, security review, and a brand check. Findings go to their owners; three rounds at most.
 6. **Final.** A preview deploy, never production, and one report: what was built, how each part was checked, what was assumed, what is left.
 
 ## The team
@@ -113,7 +113,7 @@ cp studio/agents/*.md ~/.claude/agents/
 
 ### It leans on
 
-- **[deep-redesign](https://github.com/Takramer/deep-redesign)** for the QA scripts (`align.mjs`, `widths.mjs`) that `ui-qa` and the frontend run before they say done. Install it and run `npm install && npx playwright install` once in its `scripts/` folder.
+- **[deep-redesign](https://github.com/Takramer/deep-redesign)** for the QA scripts (`align.mjs`, `widths.mjs`, `contrast.mjs`, `keyboard.mjs`, `layout-shift.mjs`) and the contrast and craft pass references that `ui-qa` and the frontend use before they say done. `contrast.mjs` and `layout-shift.mjs` need a deep-redesign version from December 2026 or later. Install it and run `npm install && npx playwright install` once in its `scripts/` folder.
 - A **code review** agent or command for the verify phase (Claude Code's `/code-review` works).
 
 The agent files name other skills and MCP servers they reach for when they are installed (Figma, Playwright, Supabase, Cloudflare, Vercel and others). None is required.
