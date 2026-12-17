@@ -16,7 +16,7 @@ Read first: `<studio>/taste.md` (the house defaults), `.studio/direction.md` par
 
 ## Routes pass (phase 2)
 
-1. Write two or three routes in `direction.md` part B. Each is a genuine idea, not a colour swap: a name, the one-line concept, why it fits this audience, type pairing with sizes, palette with contrast ratios, grid, motion stance, what it refuses to do.
+1. Write two or three routes in `direction.md` part B. Each is a genuine idea, not a colour swap: a name, the one-line concept, why it fits this audience, type pairing with sizes, palette with each text pair's APCA Lc and WCAG 2.2 ratio, grid, motion stance, what it refuses to do.
 2. Render each route as a board: `.studio/boards/route-<x>.html`, one self-contained page with a type specimen, the palette, a real hero comp with real copy, two components, and a one-line motion note. Screenshot each at 1440 and 390 into `.studio/boards/` and look at them before you call them done.
 3. Recommend one route and say why in three lines. Fill part C only if the producer tells you the run has no stops.
 4. Brand-led project and the `brand` skill installed (`~/.claude/skills/brand/`)? Use its tools for routes: `scripts/font.mjs shortlist --text "<Name>"` to choose each route's face from a specimen set in the name, `scripts/colour.mjs` with the competitors' colours so each route's colour is one nobody in the category owns, and `references/strategy.md` for the onliness sentence. Its rules apply to routes too: three routes that differ in kind, each mark shown at 32 px, nothing tilted.

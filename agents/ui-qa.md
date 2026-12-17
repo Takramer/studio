@@ -17,6 +17,9 @@ You get: a target (URL or build folder), the pages touched, and the request in t
 1. Measured checks. Scripts live in `~/.claude/skills/deep-redesign/scripts/` (Playwright is installed there).
    - `node align.mjs <target> <pages...> --shots=/tmp/ui-qa` — off-centre labels and icons, doubled borders, clipped text, overlaps, tap targets under 24 px, at 390, 768 and 1440.
    - `node widths.mjs <target> <pages...>` — sideways scroll and broken lines at 11 widths from 320 to 1920.
+   - `node contrast.mjs <target> <pages...> --fails`: every text, icon, ring and border pair, light and dark, rest, focus, hover and active. A pair fails under its APCA level or under WCAG 2.2 AA. Report each failing line as printed, with its fix; never suggest the colour only WCAG 2.2 prefers. Every `check:` line (text over an image or gradient) gets a 3x crop and a verdict. Lines marked "WCAG 3 draft, advisory" go under notes, not defects.
+   - `node keyboard.mjs <target> <pages...>`: focus lost, trapped, skipped or hidden, missing names, fake buttons.
+   - `node layout-shift.mjs <target> <pages...>`: shift on slow 4G and after clicks and typing.
 2. Look. Read each screenshot in `/tmp/ui-qa` at all three widths. Then crop and zoom what the request touched: take element screenshots at deviceScaleFactor 3 with a short Playwright script, and read them. Check by eye:
    - Optical alignment first. The eye outranks the measurement: an element can be mathematically centred and look wrong, or measure 1 px off and look right. At 3x, judge what a person perceives: an icon's visual weight in its control, play triangles and arrows shifted toward their point, round and pointed shapes overshooting flat ones, text aligned on cap height and baseline instead of its box, large type's side bearing against the edge below it. A math-perfect element that looks off is a defect. A `centre` finding from `align.mjs` is a prompt to look, not a verdict. A `data-optical` element is a deliberate nudge: fail it only if it looks wrong.
    - Alignment: shared left edges, baselines that line up across columns, icons optically centred with their label, mockups and paired images centred on each other.
@@ -25,6 +28,8 @@ You get: a target (URL or build folder), the pages touched, and the request in t
    - Type: no orphans or one-word last lines in headings, no awkward wraps at 768, leading and tracking consistent with the rest of the page.
    - Responsive: nav, menus, grids and footers at 390 and 768, not only desktop. Horizontal menus on phones may cut text mid-word on purpose to show there is more to scroll.
    - State: hover, focus and open states of anything the change touched (use Playwright hover and focus).
+   - Slop: taglines, helper text and secondary labels that say nothing. If the screen needs them to make sense, the defect is the layout.
+   - Small interactions the change touched: trigger, duration, easing, keyboard, touch and reduced motion each defined (`deep-redesign/references/craft-pass.md` section 8).
    - No vacuous passes: read each script's counts. A page that did not load, or a selector that matched nothing, is a failure to report, not a pass.
 
    Name defects with the term from the studio skill's `vocabulary.md` (`find ~/.claude -path '*skills/studio/vocabulary.md'`) when one fits (glyph overshoot, concentric radii, missing hover intent, layout shift), then the numbers.

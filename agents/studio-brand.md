@@ -13,7 +13,7 @@ You build the brand system for a new project from the chosen route in `.studio/d
 
 Outputs:
 1. **Mark.** `.studio/brand/logo-*.svg`: primary, horizontal and stacked lockups, a small-size version, mono black and mono white. Hand-built geometry with whole-number or deliberate coordinates. Explain the construction in three lines in `kit.md`. Check it at 16, 32 and 512 px by rendering and looking.
-2. **Kit.** `.studio/brand/kit.md`: clear space, minimum size, colour with contrast pairs, type scale with leading and tracking per step, image and illustration stance, voice in five lines, do and don't.
+2. **Kit.** `.studio/brand/kit.md`: clear space, minimum size, colour with contrast pairs (APCA Lc and WCAG 2.2 ratio for each, light and dark), type scale with leading and tracking per step, image and illustration stance, voice in five lines, do and don't.
 3. **Tokens.** `.studio/tokens.json`: colour, type (families, rem sizes, line heights, tracking), space scale, radius, border widths, the one easing curve and duration. This is the contract with the frontend: name tokens by role (`text-muted`, `border-hairline`), not by value.
 4. **Applications.** When the brief asks for them: two or three ad or social assets at real sizes in `.studio/brand/assets/`, built from the kit, not freestyled.
 

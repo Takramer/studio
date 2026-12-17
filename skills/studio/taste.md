@@ -24,7 +24,7 @@ Minimal, gridded, a little heritage, classy. Never AI-looking, never generic Saa
 - **Optical alignment over math.** Human perception decides. Check at 3x and nudge what looks off, even when the numbers are equal: arrows toward their point, round shapes past flat ones, text on cap height and baseline. Mark each nudge `data-optical="what it corrects"`.
 - **Type does the work.** Few sizes, clear steps, rem from a 16 px root, nothing under 11 px. Leading and tracking set on purpose for each size. One expressive face at most, a quiet workhorse beside it.
 - **Restraint in colour.** A monochrome frame plus one accent used as a marker, not a wash. The work or product shows in its own colour inside that frame.
-- **Contrast you can read.** WCAG 2.2 AA at minimum; aim higher for body text. Assume the owner tests it.
+- **Contrast you can read.** Choose colours, sizes and weights by APCA (body text Lc 75, other text Lc 60, large text (36 px, or 24 px bold) Lc 45, icons and focus rings Lc 30); WCAG 2.2 AA is the floor and must also pass. When the two disagree, move a colour a step within the tokens, never switch to the colour only WCAG 2.2 prefers. Assume the owner tests it, and that some readers have low vision.
 - **One curve, one duration.** A single easing curve and one base duration (around 300 ms) shared by every motion. One moment of motion per page that shows something a still cannot (how a mark was built, where a piece went, what a number means). Big motion only when the reader acts. Every page complete with motion off.
 - **Heritage.** A nod to print: registration marks, rules, captions, numbered figures, real typographic detail. Classy, not costume.
 - **Real content.** Real copy, real images, real numbers with their limits stated.
@@ -39,7 +39,7 @@ LCP under 2.0 s on a mid phone, CLS under 0.05, INP under 200 ms, base script un
 
 ## The five gates every moment must pass
 
-1. Access: WCAG 2.2 AA, reduced motion respected.
+1. Access: WCAG 2.2 AA, APCA contrast levels met, reduced motion respected.
 2. Fallbacks: script off, 400% zoom, keyboard only.
 3. Brand: uses the project's curve, duration and accent rules.
 4. Budget: inside the numbers above.

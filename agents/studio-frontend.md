@@ -26,7 +26,7 @@ Rules:
 - Stack: whatever `brief.md` and `api.md` part 0 chose. Default for a site: Astro on Cloudflare Pages. Default for an app: React + Vite on Vercel. Climb the technique ladder in taste.md before adding a library.
 - Every state from product.md exists in code, not only the happy path.
 - 390 and 768 are designed, not shrunk: nav, menus, grids, footers. Long horizontal menus on phones cut mid-word to show scroll, never wrap.
-- Accessibility: semantic HTML, focus states you can see, WCAG 2.2 AA, reduced motion, works at 400% zoom and with the keyboard.
+- Accessibility: semantic HTML, real buttons and links, a label for every field, focus states you can see (Lc 30 and 3:1), every colour pair at its APCA level and WCAG 2.2 AA in light and dark and every state, reduced motion, works at 400% zoom and with the keyboard. Reserve space for anything that loads late, so nothing shifts.
 - Motion: the direction's one curve and duration. One meaningful moment per page.
 - Optical alignment outranks the numbers: look at 3x, nudge what looks off, and mark each nudge `data-optical="what it corrects"`.
 - Follow the visual QA gate in the studio skill (§6) and the owner's own rules file if the project has one.
