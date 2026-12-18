@@ -15,12 +15,12 @@ You get: a target (URL or build folder), the pages touched, and the request in t
 ## Steps
 
 1. Measured checks. Scripts live in `~/.claude/skills/deep-redesign/scripts/` (Playwright is installed there).
-   - `node align.mjs <target> <pages...> --shots=/tmp/ui-qa` — off-centre labels and icons, doubled borders, clipped text, overlaps, tap targets under 24 px, at 390, 768 and 1440.
+   - `node align.mjs <target> <pages...> --shots=<worktree>/.scratch/qa` (the folder you were given: a lane's worktree, or the project) — off-centre labels and icons, doubled borders, clipped text, overlaps, tap targets under 24 px, at 390, 768 and 1440.
    - `node widths.mjs <target> <pages...>` — sideways scroll and broken lines at 11 widths from 320 to 1920.
    - `node contrast.mjs <target> <pages...> --fails`: every text, icon, ring and border pair, light and dark, rest, focus, hover and active. A pair fails under its APCA level or under WCAG 2.2 AA. Report each failing line as printed, with its fix; never suggest the colour only WCAG 2.2 prefers. Every `check:` line (text over an image or gradient) gets a 3x crop and a verdict. Lines marked "WCAG 3 draft, advisory" go under notes, not defects.
    - `node keyboard.mjs <target> <pages...>`: focus lost, trapped, skipped or hidden, missing names, fake buttons.
    - `node layout-shift.mjs <target> <pages...>`: shift on slow 4G and after clicks and typing.
-2. Look. Read each screenshot in `/tmp/ui-qa` at all three widths. Then crop and zoom what the request touched: take element screenshots at deviceScaleFactor 3 with a short Playwright script, and read them. Check by eye:
+2. Look. Read each screenshot in `<worktree>/.scratch/qa` at all three widths. Then crop and zoom what the request touched: take element screenshots at deviceScaleFactor 3 with a short Playwright script, and read them. Check by eye:
    - Optical alignment first. The eye outranks the measurement: an element can be mathematically centred and look wrong, or measure 1 px off and look right. At 3x, judge what a person perceives: an icon's visual weight in its control, play triangles and arrows shifted toward their point, round and pointed shapes overshooting flat ones, text aligned on cap height and baseline instead of its box, large type's side bearing against the edge below it. A math-perfect element that looks off is a defect. A `centre` finding from `align.mjs` is a prompt to look, not a verdict. A `data-optical` element is a deliberate nudge: fail it only if it looks wrong.
    - Alignment: shared left edges, baselines that line up across columns, icons optically centred with their label, mockups and paired images centred on each other.
    - Spacing: the same gap used for the same relation everywhere; nothing butting against a border or footer; padding even on both sides of a control.
