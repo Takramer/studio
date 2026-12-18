@@ -26,18 +26,18 @@ flowchart TD
   A["1. Discover<br/>research · product jobs · stack feasibility"] --> B["2. Direction<br/>two or three rendered routes"]
   B --> G{"Gate A<br/>you pick from what you see"}
   G --> C["3. System<br/>brand + tokens · IA, states, copy, wireframes ·<br/>API contract · threat model"]
-  C --> D["4. Build<br/>frontend · backend"]
-  D --> E["5. Verify<br/>ui-qa · taste review · code review ·<br/>security · brand check"]
+  C --> D["4. Build<br/>frontend · backend, each a lane<br/>in its own worktree"]
+  D --> E["5. Verify, in order, on the merged result<br/>scripts in three browsers · ui-qa ·<br/>taste, code and security review"]
   E -->|fixes, three rounds at most| D
-  E --> F["6. Final<br/>preview deploy, one report"]
+  E --> F["6. Final<br/>preview deploy, draft PR, one report"]
 ```
 
 1. **Discover.** The researcher maps the audience, five to eight competitors and what the category looks like, so the team knows what to avoid. Product writes the users, jobs and core flows. For an app, backend picks a stack in plain words with its monthly cost.
 2. **Direction.** The creative director renders two or three routes as boards: type specimen, palette, a real hero with real copy, two components, a motion note. You pick one, or say "run to done" and it takes its own recommendation.
 3. **System.** Brand builds the mark, the kit and `tokens.json`. Product writes every screen, every state and the real copy, with grey-box wireframes. Backend writes the API contract and migrations; security writes the threat model before any of it is built.
-4. **Build.** Frontend builds from the tokens, wireframes and contract (mocked until the backend lands). Backend builds what the contract promises.
-5. **Verify.** Fresh agents that never saw the builder's notes: `ui-qa` at 390, 768 and 1440 (geometry, contrast by APCA and WCAG 2.2 AA, keyboard only and layout shift), a taste review against the chosen route, code review, security review, and a brand check. Findings go to their owners; three rounds at most.
-6. **Final.** A preview deploy, never production, and one report: what was built, how each part was checked, what was assumed, what is left.
+4. **Build.** Frontend and backend each work in their own worktree and branch, with a commit after each step that passes its checks. Frontend builds from the tokens, wireframes and contract (mocked until the backend lands). Backend builds what the contract promises. The producer checks what each lane touched, merges them, and for an app swaps the mocks for the real backend with one end-to-end run of the core flow.
+5. **Verify.** On the merged result, in order, each step only once the last passes: every QA script in Chromium, WebKit and Firefox; then `ui-qa` at 390, 768 and 1440 (geometry, contrast by APCA and WCAG 2.2 AA, keyboard only and layout shift); then a taste review against the chosen route, code review and security review together. The reviewers are fresh agents that never saw the builder's notes, and they cost the most, so they never look at a build the scripts still fail. When the `brand` skill built the identity, its checker runs too. Findings go to their owners; three rounds at most.
+6. **Final.** A preview deploy, never production, a draft PR once you say so, and one report: what was built, how each part was checked, what was assumed, what is left.
 
 ## The team
 
@@ -57,11 +57,17 @@ Each agent file sets its own model and effort. The producer moves an agent up to
 ## Two contracts and an inbox
 
 - **`tokens.json`** (brand → frontend): colour, type, space, radius, motion, named by role (`text-muted`, `border-hairline`), never by value.
-- **`api.md`** (backend → frontend): every endpoint or table the UI touches, with request and response shapes.
+- **`api.md`** (backend → frontend): every endpoint or table the UI touches, with request and response shapes, plus one types file both sides import, so a type check catches drift.
 - **`inbox.md`**: `Q7 | from studio-frontend | to studio-backend | open | Does /orders return totals in cents?` The asker keeps working; the producer routes the answer.
 - **`decisions.md`**: every real choice, with why and the alternative not taken. It's how you audit the run afterwards.
 
 Every agent ends with one status line: `DONE`, `DONE_WITH_NOTES`, `BLOCKED: Q<n>` or `NEEDS_OWNER`. The last is only for the hard list: spending money, production, sending or posting, deleting data, secrets.
+
+## Branches and lanes
+
+The producer starts each project with a `.gitignore` and a pre-commit secret scan, then one project branch that every lane merges into. In the build, frontend and backend each get a worktree and branch, and an ownership map in `board.md` says which folders each owns. The `.studio/` files live only in the main checkout, so a question in `inbox.md` reaches every lane. Before a lane merges, the producer lists the files it touched and any new escape hatch (`eslint-disable`, `data-optical`), so a lane can't pass by editing the check it is failing. A lane that fails the same check three rounds running stops and hands back at its last green commit. No agent edits `CLAUDE.md`, `.claude/` or agent files during a run, and a new package needs a line in `decisions.md` saying why a few lines of code would not do.
+
+The full habits and the words for them are in deep-redesign's `references/engineering.md`.
 
 ## A shared vocabulary
 
@@ -113,14 +119,15 @@ cp studio/agents/*.md ~/.claude/agents/
 
 ### It leans on
 
-- **[deep-redesign](https://github.com/Takramer/deep-redesign)** for the QA scripts (`align.mjs`, `widths.mjs`, `contrast.mjs`, `keyboard.mjs`, `layout-shift.mjs`) and the contrast and craft pass references that `ui-qa` and the frontend use before they say done. `contrast.mjs` and `layout-shift.mjs` need a deep-redesign version from December 2026 or later. Install it and run `npm install && npx playwright install` once in its `scripts/` folder.
+- **[deep-redesign](https://github.com/Takramer/deep-redesign)** for the QA scripts (`align.mjs`, `widths.mjs`, `contrast.mjs`, `keyboard.mjs`, `layout-shift.mjs`) and the contrast and craft pass references that `ui-qa` and the frontend use before they say done. `contrast.mjs`, `layout-shift.mjs` and `references/engineering.md` need a deep-redesign version from 17 December 2026 or later. Install it and run `npm install && npx playwright install` once in its `scripts/` folder.
 - A **code review** agent or command for the verify phase (Claude Code's `/code-review` works).
+- **[gitleaks](https://github.com/gitleaks/gitleaks)** for the pre-commit secret scan in each new project.
 
 The agent files name other skills and MCP servers they reach for when they are installed (Figma, Playwright, Supabase, Cloudflare, Vercel and others). None is required.
 
 ## What it won't do
 
-It won't deploy to production, send or post anything, spend money, or write to a live payment account. Those wait for your yes, listed as open items in the final report. It builds payments in test mode only.
+It won't deploy to production, push or open a PR, send or post anything, spend money, or write to a live payment account. Those wait for your yes, listed as open items in the final report. It builds payments in test mode only.
 
 ## Credits and licence
 
