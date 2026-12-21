@@ -73,6 +73,7 @@ Agents in one phase with no arrows between them start in the same message, so th
 - `studio-backend` (design pass, app only) → `.studio/api.md` (contract), schema and migrations in the repo, auth and payments plan. → then `studio-security` (threat model) → `.studio/threats.md`. Backend fixes anything marked must-fix before phase 4.
 
 **Phase 4 — Build** (after phase 3). Each builder is a lane: its own worktree and branch off `feature/studio-v1`, looping build → its own checks → fix → checkpoint commit. Lane checks are build, lint, types and the QA scripts on its own pages in chromium; no reviewer agents. It stops on the stop rules in §2a, not a fourth try. Then you merge the lanes (§2a).
+- **The first brief sets the ceiling.** Paste the exact values into it: token names with their numbers, type sizes, spacing steps, the grid, the owner's words on what to avoid. A builder has not read a system just because it exists. After that, one named change at a time; to rethink a screen, start a new branch from the brief.
 - **Wire the mocks** (app only, after the merge, one agent): `studio-frontend` swaps the mocks for the real backend against local Supabase, then one Playwright run of the core flow end to end. Nobody owns this step otherwise.
 - `studio-frontend` builds from tokens, wireframes and the API contract (mocked until the backend lands). Owns `src/` UI folders.
 - `studio-backend` (build pass, app only) builds what `api.md` promises. Owns `supabase/`, `api/` or `functions/`. Each in its own worktree and branch (§2a). If both must edit the same files, run them one after the other, not together.
@@ -84,7 +85,8 @@ Run in order, each step only once the last is green, so the token-heavy reviewer
 3. Then together:
    - `studio-creative-director` (taste review): screenshots against `direction.md`. Does it look designed, not generated?
    - `code-reviewer` on the diff.
-   - `studio-security` (review pass, app only) on the real code.
+   - `studio-security` (review pass, app only) on the real code, then `<studio>/launch-check.md`: it runs the attacks and does not only read for them.
+4. App only, once those are fixed: the first-time users at the end of `launch-check.md`, on the running build.
 - Brand check, when the `brand` skill built the identity: `node ~/.claude/skills/brand/scripts/check.mjs .studio/brand` exits 0 after the build, so the app did not drift from the brand.
 - Every check reports what it counted. A pass on zero pages, zero elements or a page that never loaded is vacuously true: count it as a failure.
 Collect findings into `.studio/fixes.md`, send each to its owner, rerun only the failed checks. Three rounds at most; whatever is left goes in the report.

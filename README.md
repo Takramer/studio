@@ -97,6 +97,7 @@ skills/studio/
   SKILL.md            the producer's playbook: size check, setup, phases, gates, pacing
   taste.md            house taste, the defaults every design agent reads
   vocabulary.md       the shared vocabulary, by role
+  launch-check.md     attacks to run and checks before anyone pays
   templates/          brief, direction, board, inbox, decisions
 ```
 
